@@ -1,0 +1,14 @@
+{
+  "name": "tvesha-typing",
+  "private": true,
+  "description": "Static typing practice — deploy with npm run deploy",
+  "scripts": {
+    "login": "netlify login",
+    "init": "netlify init",
+    "deploy": "netlify deploy --prod --dir=.",
+    "deploy:draft": "netlify deploy --dir=."
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.38.0"
+  }
+}

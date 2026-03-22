@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tvesha’s Typing Practice</title>
+    <link rel="icon" href="unicorn.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="brand">
+        <img class="brand-icon" src="unicorn.svg" alt="" width="56" height="56" />
+        <div>
+          <h1>Tvesha’s Typing Practice</h1>
+          <p>Type the line. Watch the keyboard — colors show which finger to use!</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <h2>Your progress</h2>
+        <div class="stats">
+          <span>WPM: <strong id="wpm">0</strong></span>
+          <span>Accuracy: <strong id="accuracy">100%</strong></span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="primary" id="restart">Start over</button>
+        </div>
+        <p class="focus-hint auto-advance-hint">
+          When you finish a line, the next one appears on its own in a moment.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Type this</h2>
+        <div id="text-display" class="text-display" aria-live="polite"></div>
+        <p class="focus-hint">Click anywhere on the page, then type. Use Backspace to fix a mistake.</p>
+      </section>
+
+      <section class="card keyboard-wrap">
+        <h2>Keyboard — finger guide</h2>
+        <p class="focus-hint">
+          Letters show <strong>hand</strong> (L or R) and <strong>finger</strong>: P pinky, R ring, M middle, I index.
+          Use 👍 both thumbs for space.
+        </p>
+
+        <div class="keyboard" id="keyboard">
+          <div class="kb-row">
+            <div class="key f-lp" data-keys="`|~|1|!"><span>` ~</span><span class="finger-label">LP</span></div>
+            <div class="key f-lr" data-keys="2|@"><span>2 @</span><span class="finger-label">LR</span></div>
+            <div class="key f-lm" data-keys="3|#"><span>3 #</span><span class="finger-label">LM</span></div>
+            <div class="key f-li" data-keys="4|$"><span>4 $</span><span class="finger-label">LI</span></div>
+            <div class="key f-li" data-keys="5|%"><span>5 %</span><span class="finger-label">LI</span></div>
+            <div class="key f-ri" data-keys="6|^"><span>6 ^</span><span class="finger-label">RI</span></div>
+            <div class="key f-ri" data-keys="7|&amp;"><span>7 &amp;</span><span class="finger-label">RI</span></div>
+            <div class="key f-rm" data-keys="8|*"><span>8 *</span><span class="finger-label">RM</span></div>
+            <div class="key f-rr" data-keys="9|("><span>9 (</span><span class="finger-label">RR</span></div>
+            <div class="key f-rp" data-keys="0|)"><span>0 )</span><span class="finger-label">RP</span></div>
+            <div class="key f-rp wide-1" data-keys="-|_"><span>- _</span><span class="finger-label">RP</span></div>
+            <div class="key f-rp wide-1" data-keys="=|+"><span>= +</span><span class="finger-label">RP</span></div>
+            <div class="key f-rp wide-2" data-keys="Backspace"><span>Back</span><span class="finger-label">RP</span></div>
+          </div>
+          <div class="kb-row">
+            <div class="key f-lp wide-2" data-keys="Tab"><span>Tab</span><span class="finger-label">LP</span></div>
+            <div class="key f-lp" data-keys="q|Q"><span>Q</span><span class="finger-label">LP</span></div>
+            <div class="key f-lr" data-keys="w|W"><span>W</span><span class="finger-label">LR</span></div>
+            <div class="key f-lm" data-keys="e|E"><span>E</span><span class="finger-label">LM</span></div>
+            <div class="key f-li" data-keys="r|R"><span>R</span><span class="finger-label">LI</span></div>
+            <div class="key f-li" data-keys="t|T"><span>T</span><span class="finger-label">LI</span></div>
+            <div class="key f-ri" data-keys="y|Y"><span>Y</span><span class="finger-label">RI</span></div>
+            <div class="key f-ri" data-keys="u|U"><span>U</span><span class="finger-label">RI</span></div>
+            <div class="key f-rm" data-keys="i|I"><span>I</span><span class="finger-label">RM</span></div>
+            <div class="key f-rr" data-keys="o|O"><span>O</span><span class="finger-label">RR</span></div>
+            <div class="key f-rp" data-keys="p|P"><span>P</span><span class="finger-label">RP</span></div>
+            <div class="key f-rp" data-keys="[|{"><span>[ {</span><span class="finger-label">RP</span></div>
+            <div class="key f-rp" data-keys="]|}"><span>] }</span><span class="finger-label">RP</span></div>
+            <div class="key f-rp wide-1" data-keys="BSLASH|PIPE"><span>\ |</span><span class="finger-label">RP</span></div>
+          </div>
+          <div class="kb-row">
+            <div class="key f-lp wide-2"><span>Caps</span><span class="finger-label">LP</span></div>
+            <div class="key f-lp" data-keys="a|A"><span>A</span><span class="finger-label">LP</span></div>
+            <div class="key f-lr" data-keys="s|S"><span>S</span><span class="finger-label">LR</span></div>
+            <div class="key f-lm" data-keys="d|D"><span>D</span><span class="finger-label">LM</span></div>
+            <div class="key f-li" data-keys="f|F"><span>F</span><span class="finger-label">LI</span></div>
+            <div class="key f-li" data-keys="g|G"><span>G</span><span class="finger-label">LI</span></div>
+            <div class="key f-ri" data-keys="h|H"><span>H</span><span class="finger-label">RI</span></div>
+            <div class="key f-ri" data-keys="j|J"><span>J</span><span class="finger-label">RI</span></div>
+            <div class="key f-rm" data-keys="k|K"><span>K</span><span class="finger-label">RM</span></div>
+            <div class="key f-rr" data-keys="l|L"><span>L</span><span class="finger-label">RR</span></div>
+            <div class="key f-rp" data-keys=";|:"><span>; :</span><span class="finger-label">RP</span></div>
+            <div class="key f-rp" data-keys="'|&quot;"><span>' "</span><span class="finger-label">RP</span></div>
+            <div class="key f-rp wide-2" data-keys="Enter"><span>Enter</span><span class="finger-label">RP</span></div>
+          </div>
+          <div class="kb-row">
+            <div class="key f-lp wide-3"><span>Shift</span><span class="finger-label">LP</span></div>
+            <div class="key f-lp" data-keys="z|Z"><span>Z</span><span class="finger-label">LP</span></div>
+            <div class="key f-lr" data-keys="x|X"><span>X</span><span class="finger-label">LR</span></div>
+            <div class="key f-lm" data-keys="c|C"><span>C</span><span class="finger-label">LM</span></div>
+            <div class="key f-li" data-keys="v|V"><span>V</span><span class="finger-label">LI</span></div>
+            <div class="key f-li" data-keys="b|B"><span>B</span><span class="finger-label">LI</span></div>
+            <div class="key f-ri" data-keys="n|N"><span>N</span><span class="finger-label">RI</span></div>
+            <div class="key f-ri" data-keys="m|M"><span>M</span><span class="finger-label">RI</span></div>
+            <div class="key f-rm" data-keys=",|&lt;"><span>, &lt;</span><span class="finger-label">RM</span></div>
+            <div class="key f-rr" data-keys=".|&gt;"><span>. &gt;</span><span class="finger-label">RR</span></div>
+            <div class="key f-rp" data-keys="/|?"><span>/ ?</span><span class="finger-label">RP</span></div>
+            <div class="key f-rp wide-3"><span>Shift</span><span class="finger-label">RP</span></div>
+          </div>
+          <div class="kb-row">
+            <div class="key f-thumb wide-space" data-keys=" "><span>Space — both thumbs</span><span class="finger-label">👍</span></div>
+          </div>
+        </div>
+
+        <div class="legend">
+          <span><i style="background: linear-gradient(180deg, #fbcfe8, #f472b6)"></i> LP Left pinky</span>
+          <span><i style="background: linear-gradient(180deg, #e9d5ff, #c084fc)"></i> LR Left ring</span>
+          <span><i style="background: linear-gradient(180deg, #ddd6fe, #a78bfa)"></i> LM Left middle</span>
+          <span><i style="background: linear-gradient(180deg, #c7d2fe, #818cf8)"></i> LI Left index</span>
+          <span><i style="background: linear-gradient(180deg, #bfdbfe, #6366f1)"></i> RI Right index</span>
+          <span><i style="background: linear-gradient(180deg, #bae6fd, #60a5fa)"></i> RM Right middle</span>
+          <span><i style="background: linear-gradient(180deg, #e0f2fe, #38bdf8)"></i> RR Right ring</span>
+          <span><i style="background: linear-gradient(180deg, #fce7f3, #ec4899)"></i> RP Right pinky</span>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
